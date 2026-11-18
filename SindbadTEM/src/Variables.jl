@@ -490,6 +490,13 @@ sindbad_tem_variables = orD{Symbol,orD{Symbol,String}}(
         :land_field => "diagnostics",
         :description => "per-year latent factor exp(ls_y) on the potential GPP (gppPotential_Monteith_latent). 1: no effect"
     ),
+    :diagnostics__legacy_g => orD(
+        :standard_name => "legacy_g",
+        :long_name => "drought_legacy_response",
+        :units => "fraction",
+        :land_field => "diagnostics",
+        :description => "saturating response 1 - exp(-L_legacy / L_scale) of the event-triggered drought-legacy state (gppSoilW_Stocker2020Legacy), read by the legacy couplings. 0: no remembered drought"
+    ),
     :diagnostics__gpp_f_wmem_d => orD(
         :standard_name => "gpp_f_wmem_d",
         :long_name => "demand_side_drought_memory_effect_gpp",
@@ -1511,6 +1518,13 @@ sindbad_tem_variables = orD{Symbol,orD{Symbol,String}}(
         :units => "boolean",
         :land_field => "rootWaterEfficiency",
         :description => "a boolean indicating if the root is allowed to exract water from a given layer depending on maximum rooting depth"
+    ),
+    :states__L_legacy => orD(
+        :standard_name => "L_legacy",
+        :long_name => "drought_legacy_state",
+        :units => "sd months",
+        :land_field => "states",
+        :description => "event-triggered drought-legacy state: charged by the catalogued-drought forcing f_drought / τ_charge, decaying with the fixed time τ_legacy (gppSoilW_Stocker2020Legacy)"
     ),
     :states__wmem_d => orD(
         :standard_name => "wmem_d",
